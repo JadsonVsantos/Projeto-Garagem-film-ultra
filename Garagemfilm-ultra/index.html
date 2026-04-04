@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garagem Film ULTRA</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="tela">
+<h2>🚘 Garagem Film</h2>
+<input id="user" placeholder="Usuário">
+<input id="pass" type="password" placeholder="Senha">
+<button onclick="login()">Entrar</button>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+<nav>
+<button onclick="mostrar('orcamento')">Orçamento</button>
+<button onclick="mostrar('dashboard')">Financeiro</button>
+<button onclick="mostrar('funcionarios')">Funcionários</button>
+<button onclick="mostrar('garantia')">Garantias</button>
+</nav>
+
+<!-- ORÇAMENTO -->
+<section id="orcamento">
+
+<h3>Novo Orçamento</h3>
+
+<input id="cliente" placeholder="Cliente">
+<input id="telefone" placeholder="Telefone">
+
+<select id="carro"></select>
+
+<select id="insulfilm">
+<option value="1">Profissional</option>
+<option value="1.3">Carbono</option>
+<option value="1.7">Nano Cerâmica</option>
+</select>
+
+<button onclick="calcular()">Calcular</button>
+
+<div id="resultado"></div>
+
+<button onclick="whats()">Enviar WhatsApp</button>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+<h3>Financeiro Mensal</h3>
+<canvas id="grafico"></canvas>
+</section>
+
+<!-- FUNCIONÁRIOS -->
+<section id="funcionarios" class="hidden">
+
+<h3>Cadastrar Funcionário</h3>
+
+<input id="funcNome" placeholder="Nome">
+<input id="funcComissao" placeholder="% Comissão">
+
+<button onclick="addFuncionario()">Salvar</button>
+
+<ul id="listaFunc"></ul>
+
+</section>
+
+<!-- GARANTIA -->
+<section id="garantia" class="hidden">
+
+<h3>Garantia Serviço</h3>
+
+<input id="garCliente" placeholder="Cliente">
+<input id="garCarro" placeholder="Carro">
+<input id="garData" type="date">
+
+<button onclick="salvarGarantia()">Salvar Garantia</button>
+
+<ul id="listaGarantia"></ul>
+
+</section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
